@@ -84,6 +84,7 @@ Analisis_Financiero_Integral_SEC/
 ├── Informe_Exploracion_Datos.md  # Informe narrativo: cómo empezó y qué se descubrió
 ├── Relacion.dbml                 # Esquema del modelo de datos de la SEC
 ├── Relacion.dbdiagram            # Diagrama de relaciones
+├── CHECKSUMS.sha256              # Huellas SHA-256 de los .zip del release
 ├── requirements.txt
 ├── LICENSE
 └── README.md
@@ -148,7 +149,6 @@ existe, se reutiliza y el cuaderno se recalcula en menos de un minuto.
 Los siete trimestres de la SEC se empaquetan en un asset por trimestre, más la base DuckDB y el
 CSV de gastos:
 
-<!-- TABLA-ASSETS -->
 | Asset | Contenido | Original | `.zip` |
 |---|---|---:|---:|
 | `sec-2025q1.zip` | SEC 2025Q1 (`sub`, `num`, `pre`, `tag`) | 614,4 MB | 121,8 MB |
@@ -163,7 +163,8 @@ CSV de gastos:
 | **Total** | **7 trimestres + base + CSV** | **5.385 MB** | **797,0 MB** |
 
 Cada `.zip` conserva la estructura de carpetas, de modo que extraerlo dentro de `data/` reproduce
-exactamente el árbol que espera el cuaderno.
+exactamente el árbol que espera el cuaderno. Las huellas **SHA-256** de los nueve assets están en
+[`CHECKSUMS.sha256`](CHECKSUMS.sha256) por si quieres verificar la integridad de la descarga.
 
 ### Estructura de los datos SEC
 
