@@ -17,6 +17,11 @@ balanceado, y responde preguntas de negocio sobre crecimiento, rentabilidad, rie
 dato. Incluye además la auditoría de un segundo conjunto de datos (`data/data.csv`, 1.000.000 de
 movimientos de gasto).
 
+![Vista previa del análisis](docs/preview.png)
+
+*Crecimiento por sector · serie trimestral balanceada · distribución del margen neto · reparto del
+beneficio.*
+
 ---
 
 ## Índice
@@ -81,6 +86,7 @@ Analisis_Financiero_Integral_SEC/
 │   ├── comprimir_datos.py        # Regenera los .zip publicados como assets
 │   └── publicar_release.py       # Crea el release y sube los assets
 ├── data/                         # (no versionado) datos; se descargan con el script
+├── docs/preview.png              # Vista previa de los gráficos
 ├── Informe_Exploracion_Datos.md  # Informe narrativo: cómo empezó y qué se descubrió
 ├── Relacion.dbml                 # Esquema del modelo de datos de la SEC
 ├── Relacion.dbdiagram            # Diagrama de relaciones
