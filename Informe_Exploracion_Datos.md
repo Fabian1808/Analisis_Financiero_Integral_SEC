@@ -1,6 +1,6 @@
 # Informe de exploración de datos
 
-## De 3,6 GB de estados financieros de la SEC a conclusiones de negocio
+## De 4,7 GB de estados financieros de la SEC a conclusiones de negocio
 
 **Autor:** análisis de datos senior
 **Fuentes:** SEC *Financial Statement Data Sets* (2025Q1–2026Q3) + `data/data.csv`
@@ -427,7 +427,7 @@ Estas son las correcciones que evitaron conclusiones falsas:
 | Elemento | Valor |
 |---|---|
 | Fuente | SEC Financial Statement Data Sets, 2025Q1–2026Q3 |
-| Volumen bruto | 3,6 GB · 25.826.602 filas en `num` |
+| Volumen bruto | 4,7 GB · 25.826.602 filas en `num` |
 | Base analítica | `data/edgar.duckdb` (434 MB) |
 | Construcción | ~16 s |
 | Hechos filtrados | 6.158.876 |

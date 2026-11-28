@@ -3,7 +3,7 @@
 """
 Descarga los datos del proyecto desde GitHub Releases y reconstruye ``data/``.
 
-Los 5,26 GB de datos (7 trimestres de la SEC + la base DuckDB + data.csv) no se
+Los 5,4 GB de datos (7 trimestres de la SEC + la base DuckDB + data.csv) no se
 versionan en Git: viajan como *assets* de un release. Este script los descarga,
 verifica y descomprime en la carpeta ``data/`` del proyecto.
 

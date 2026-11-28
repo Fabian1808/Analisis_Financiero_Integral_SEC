@@ -24,6 +24,7 @@ import subprocess
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -64,8 +65,14 @@ def api(metodo: str, url: str, token: str, cuerpo: dict | None = None) -> dict:
         with urllib.request.urlopen(req, timeout=120) as r:
             return json.loads(r.read().decode() or "{}")
     except urllib.error.HTTPError as e:
-        detalle = e.read().decode(errors="replace")
-        sys.exit(f"Error {e.code} en {metodo} {url}\n{detalle}")
+        raise ApiError(e.code, e.read().decode(errors="replace")) from e
+
+
+class ApiError(Exception):
+    def __init__(self, codigo: int, detalle: str) -> None:
+        super().__init__(f"HTTP {codigo}: {detalle[:400]}")
+        self.codigo = codigo
+        self.detalle = detalle
 
 
 def subir(asset: Path, upload_url: str, token: str) -> dict:
@@ -124,7 +131,9 @@ def main() -> None:
     try:
         rel = api("GET", f"{API}/releases/tags/{args.tag}", token)
         print(f"Release {args.tag} ya existe (id {rel['id']}). Se reutiliza.")
-    except SystemExit:
+    except ApiError as e:
+        if e.codigo != 404:
+            sys.exit(str(e))
         rel = api("POST", f"{API}/releases", token, {
             "tag_name": args.tag, "name": titulo, "body": notas, "draft": False,
         })

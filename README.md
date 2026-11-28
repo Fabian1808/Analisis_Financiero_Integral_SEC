@@ -1,11 +1,11 @@
 # Análisis Financiero Integral de la SEC
 
-### De 3,6 GB de estados financieros XBRL a conclusiones de negocio
+### De 4,7 GB de estados financieros XBRL a conclusiones de negocio
 
 [![Python](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![DuckDB](https://img.shields.io/badge/DuckDB-2.0-FFF000?logo=duckdb&logoColor=black)](https://duckdb.org/)
 [![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-F37626?logo=jupyter&logoColor=white)](https://jupyter.org/)
-[![Datos](https://img.shields.io/badge/Datos-5.3%20GB%20en%20Releases-2E5EAA)](https://github.com/Fabian1808/Analisis_Financiero_Integral_SEC/releases/latest)
+[![Datos](https://img.shields.io/badge/Datos-5.4%20GB%20en%20Releases-2E5EAA)](https://github.com/Fabian1808/Analisis_Financiero_Integral_SEC/releases/latest)
 [![Licencia](https://img.shields.io/badge/Licencia-MIT-17B890)](LICENSE)
 
 Análisis completo de los **Financial Statement Data Sets** publicados por la *U.S. Securities and
@@ -108,7 +108,7 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-### 2. Descargar los datos (5,26 GB)
+### 2. Descargar los datos (5,4 GB)
 
 Los datos **no están versionados en Git** (superan los límites de GitHub). Viajan como *assets* del
 release y se reconstruyen con un comando:
@@ -160,7 +160,7 @@ CSV de gastos:
 | `sec-2026q3.zip` | SEC 2026Q3 | 940,3 MB | 62,1 MB |
 | `edgar-duckdb.zip` | Base analítica `edgar.duckdb` | 413,8 MB | 164,1 MB |
 | `data-csv.zip` | Dataset de gastos `data.csv` | 241,4 MB | 50,0 MB |
-| **Total** | **7 trimestres + base + CSV** | **5,39 GB** | **797,0 MB** |
+| **Total** | **7 trimestres + base + CSV** | **5.385 MB** | **797,0 MB** |
 
 Cada `.zip` conserva la estructura de carpetas, de modo que extraerlo dentro de `data/` reproduce
 exactamente el árbol que espera el cuaderno.
