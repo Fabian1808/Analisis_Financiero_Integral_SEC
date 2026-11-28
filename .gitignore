@@ -1,0 +1,27 @@
+# ------------------- datos (se descargan del release) -------------------
+data/*
+!data/.gitkeep
+
+# ------------------- artefactos temporales -------------------
+*.duckdb
+*.duckdb.wal
+*.zip
+*.tmp
+release_assets/
+
+# ------------------- Python -------------------
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+*.egg-info/
+
+# ------------------- herramientas / SO -------------------
+.stubs/
+.vfscache/
+.vfsmeta/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini

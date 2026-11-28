@@ -1,0 +1,12 @@
+* text=auto
+
+*.py   text eol=lf
+*.md   text eol=lf
+*.txt  text eol=lf
+*.dbml text eol=lf
+
+# Binarios / formatos que no deben normalizarse
+*.ipynb  -text
+*.duckdb -text
+*.csv    -text
+*.png    -text

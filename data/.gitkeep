@@ -1,0 +1,11 @@
+Carpeta para los datos del análisis.
+
+Los ficheros NO se versionan en Git: se descargan del release con
+
+    python scripts/descargar_datos.py
+
+Contenido esperado tras la descarga:
+
+    2025q1/ ... 2026q3/   sub.txt, num.txt, pre.txt, tag.txt
+    edgar.duckdb          base analítica (434 MB)
+    data.csv              dataset de gastos (1.000.000 de filas)

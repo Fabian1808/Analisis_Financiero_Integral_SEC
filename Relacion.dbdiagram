@@ -1,0 +1,108 @@
+{
+  "version": "4.0.0",
+  "darkMode": true,
+  "gridEnabling": false,
+  "currentViewName": null,
+  "defaultView": {
+    "detailLevel": "All",
+    "relationshipMode": "All",
+    "tablePositions": [
+      {
+        "name": "sub",
+        "schemaName": "public",
+        "x": 12,
+        "y": 12
+      },
+      {
+        "name": "tag",
+        "schemaName": "public",
+        "x": 801.9393954552378,
+        "y": 306.7522965317704
+      },
+      {
+        "name": "num",
+        "schemaName": "public",
+        "x": 467.87920864876367,
+        "y": -73.7877204418754
+      },
+      {
+        "name": "pre",
+        "schemaName": "public",
+        "x": 464.459228515625,
+        "y": 658.4490177302703
+      }
+    ],
+    "tableGroupCollapseStates": [],
+    "stickyNoteLayouts": [],
+    "referencePaths": [
+      {
+        "firstFieldNames": [
+          "adsh"
+        ],
+        "firstTableName": "num",
+        "firstSchemaName": "public",
+        "firstRelation": "*",
+        "secondFieldNames": [
+          "adsh"
+        ],
+        "secondTableName": "sub",
+        "secondSchemaName": "public",
+        "secondRelation": "1",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "adsh"
+        ],
+        "firstTableName": "pre",
+        "firstSchemaName": "public",
+        "firstRelation": "*",
+        "secondFieldNames": [
+          "adsh"
+        ],
+        "secondTableName": "sub",
+        "secondSchemaName": "public",
+        "secondRelation": "1",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "tag",
+          "version"
+        ],
+        "firstTableName": "num",
+        "firstSchemaName": "public",
+        "firstRelation": "*",
+        "secondFieldNames": [
+          "tag",
+          "version"
+        ],
+        "secondTableName": "tag",
+        "secondSchemaName": "public",
+        "secondRelation": "1",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "tag",
+          "version"
+        ],
+        "firstTableName": "pre",
+        "firstSchemaName": "public",
+        "firstRelation": "*",
+        "secondFieldNames": [
+          "tag",
+          "version"
+        ],
+        "secondTableName": "tag",
+        "secondSchemaName": "public",
+        "secondRelation": "1",
+        "checkPoints": []
+      }
+    ],
+    "elementPositions": [],
+    "groupCollapseStates": [],
+    "linkPaths": []
+  },
+  "views": {}
+}

@@ -1,0 +1,15 @@
+# Entorno verificado con Python 3.13.14 (Windows 11)
+# Instalación:  pip install -r requirements.txt
+
+duckdb>=2.0.1
+pandas>=2.2.3
+numpy>=2.2.0
+matplotlib>=3.11.2
+seaborn>=0.13.2
+scipy>=1.15.2
+pyarrow>=26.0.1
+
+# Para ejecutar el cuaderno desde la línea de comandos
+jupyter>=1.1.0
+nbconvert>=7.16.0
+nbformat>=5.10.0

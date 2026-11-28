@@ -1,0 +1,93 @@
+Table sub {
+adsh varchar [pk]
+  cik varchar
+  name varchar
+  sic varchar
+  countryba varchar
+  stprba varchar
+  cityba varchar
+  zipba varchar
+  bas1 varchar
+  bas2 varchar
+  baph varchar
+  countryma varchar
+  stprma varchar
+  cityma varchar
+  zipma varchar
+  mas1 varchar
+  mas2 varchar
+  countryinc varchar
+  stprinc varchar
+  ein varchar
+  former varchar
+  changed varchar
+  afs varchar
+  wksi varchar
+  fye varchar
+  form varchar
+  period date
+  fy int
+  fp varchar
+  filed date
+  accepted datetime
+  prevrpt boolean
+  detail boolean
+  instance varchar
+  nciks int
+  aciks text
+}
+
+Table tag {
+  tag varchar
+  version varchar
+  custom boolean
+  abstract boolean
+  datatype varchar
+  iord varchar
+  crdr varchar
+  tlabel varchar
+  doc text
+
+  indexes {
+    (tag, version) [pk]
+  }
+}
+
+Table num {
+  adsh varchar
+  tag varchar
+  version varchar
+  ddate date
+  qtrs int
+  uom varchar
+  segments text
+  coreg varchar
+  value decimal
+  footnote text
+
+  indexes {
+    (adsh, tag, version, ddate, qtrs, uom, segments, coreg) [pk]
+  }
+}
+
+Table pre {
+  adsh varchar
+  report int
+  line int
+  stmt varchar
+  inpth boolean
+  rfile varchar
+  tag varchar
+  version varchar
+  plabel varchar
+  negating boolean
+
+  indexes {
+    (adsh, report, line) [pk]
+  }
+}
+
+Ref: num.adsh > sub.adsh
+Ref: pre.adsh > sub.adsh
+Ref: num.(tag, version) > tag.(tag, version)
+Ref: pre.(tag, version) > tag.(tag, version)
