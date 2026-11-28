@@ -78,7 +78,8 @@ Analisis_Financiero_Integral_SEC/
 │   └── python_original.ipynb     # Punto de partida (exploración inicial, como referencia)
 ├── scripts/
 │   ├── descargar_datos.py        # Descarga y descomprime los datos del release
-│   └── comprimir_datos.py        # Regenera los .zip publicados como assets
+│   ├── comprimir_datos.py        # Regenera los .zip publicados como assets
+│   └── publicar_release.py       # Crea el release y sube los assets
 ├── data/                         # (no versionado) datos; se descargan con el script
 ├── Informe_Exploracion_Datos.md  # Informe narrativo: cómo empezó y qué se descubrió
 ├── Relacion.dbml                 # Esquema del modelo de datos de la SEC
