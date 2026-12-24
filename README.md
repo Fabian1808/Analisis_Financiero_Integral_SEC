@@ -7,6 +7,7 @@
 [![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-F37626?logo=jupyter&logoColor=white)](https://jupyter.org/)
 [![Datos](https://img.shields.io/badge/Datos-5.4%20GB%20en%20Releases-2E5EAA)](https://github.com/Fabian1808/Analisis_Financiero_Integral_SEC/releases/latest)
 [![Licencia](https://img.shields.io/badge/Licencia-MIT-17B890)](LICENSE)
+[![CI](https://github.com/Fabian1808/Analisis_Financiero_Integral_SEC/actions/workflows/ci.yml/badge.svg)](https://github.com/Fabian1808/Analisis_Financiero_Integral_SEC/actions/workflows/ci.yml)
 
 Análisis completo de los **Financial Statement Data Sets** publicados por la *U.S. Securities and
 Exchange Commission* (SEC) en siete trimestres consecutivos (**2025Q1 → 2026Q3**): 46.484
@@ -79,8 +80,9 @@ financiero reportado en miles. Todo se documenta y se corrige con reglas reprodu
 ```
 Analisis_Financiero_Integral_SEC/
 ├── Codigo/
-│   ├── python.ipynb              # Cuaderno principal: 65 celdas, 24 gráficos, ejecutado
-│   └── python_original.ipynb     # Punto de partida (exploración inicial, como referencia)
+│   └── python.ipynb              # Cuaderno principal: 65 celdas, 24 gráficos, ejecutado
+├── legacy/
+│   └── python_original.ipynb     # Punto de partida archivado (exploración inicial)
 ├── scripts/
 │   ├── descargar_datos.py        # Descarga y descomprime los datos del release
 │   ├── comprimir_datos.py        # Regenera los .zip publicados como assets
@@ -91,6 +93,8 @@ Analisis_Financiero_Integral_SEC/
 ├── Relacion.dbml                 # Esquema del modelo de datos de la SEC
 ├── Relacion.dbdiagram            # Diagrama de relaciones
 ├── CHECKSUMS.sha256              # Huellas SHA-256 de los .zip del release
+├── tests/test_repo.py            # Integridad: notebook, checksums y scripts (sin descargar datos)
+├── .github/workflows/ci.yml      # CI con pytest
 ├── requirements.txt
 ├── LICENSE
 └── README.md
@@ -147,6 +151,18 @@ O abre `Codigo/python.ipynb` en Jupyter / VS Code y ejecuta todas las celdas.
 
 La primera ejecución tarda **~16 s** en construir `data/edgar.duckdb` (434 MB). Si el fichero ya
 existe, se reutiliza y el cuaderno se recalcula en menos de un minuto.
+
+### 4. Verificar integridad (sin descargar los datos)
+
+```bash
+pip install pytest
+pytest -q
+```
+
+Los tests validan que el notebook versionado esté ejecutado sin errores, que los 9 checksums del
+release tengan formato y nombres esperados y que los scripts de descarga/compresión compilen.
+El cuaderno original de exploración quedó archivado en `legacy/python_original.ipynb` como
+referencia; no forma parte del flujo reproducible.
 
 ---
 
