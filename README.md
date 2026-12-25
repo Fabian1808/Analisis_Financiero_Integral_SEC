@@ -20,6 +20,9 @@ movimientos de gasto).
 
 ![Vista previa del análisis](docs/preview.png)
 
+📄 **[Informe ejecutivo en HTML](docs/informe_ejecutivo.html)** — resumen narrativo con 6 figuras
+extraídas del notebook ejecutado (sin descargar los datos).
+
 *Crecimiento por sector · serie trimestral balanceada · distribución del margen neto · reparto del
 beneficio.*
 
@@ -88,7 +91,10 @@ Analisis_Financiero_Integral_SEC/
 │   ├── comprimir_datos.py        # Regenera los .zip publicados como assets
 │   └── publicar_release.py       # Crea el release y sube los assets
 ├── data/                         # (no versionado) datos; se descargan con el script
-├── docs/preview.png              # Vista previa de los gráficos
+├── docs/
+│   ├── preview.png               # Vista previa de los gráficos
+│   ├── informe_ejecutivo.html    # Informe ejecutivo navegable (6 figuras del notebook)
+│   └── figuras/                  # PNG originales extraídos de Codigo/python.ipynb
 ├── Informe_Exploracion_Datos.md  # Informe narrativo: cómo empezó y qué se descubrió
 ├── Relacion.dbml                 # Esquema del modelo de datos de la SEC
 ├── Relacion.dbdiagram            # Diagrama de relaciones

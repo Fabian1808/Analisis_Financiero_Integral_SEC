@@ -59,3 +59,18 @@ def test_scripts_sintacticamente_validos():
 def test_original_archivado_en_legacy():
     assert (RAIZ / "legacy" / "python_original.ipynb").exists()
     assert not (RAIZ / "Codigo" / "python_original.ipynb").exists()
+
+
+def test_informe_ejecutivo_y_figuras_del_notebook():
+    informe = RAIZ / "docs" / "informe_ejecutivo.html"
+    html = informe.read_text(encoding="utf-8")
+    figuras = re.findall(r'<img\s+[^>]*src="(figuras/[^"]+)"', html)
+    assert len(figuras) == 6
+    for rel in figuras:
+        figura = RAIZ / "docs" / rel
+        assert figura.is_file(), f"Falta figura: {rel}"
+        assert figura.read_bytes()[:8] == b"\x89PNG\r\n\x1a\n", f"No es PNG: {rel}"
+    assert "Codigo/python.ipynb" in html
+    assert "../README.md" in html
+    readme = (RAIZ / "README.md").read_text(encoding="utf-8")
+    assert "docs/informe_ejecutivo.html" in readme
