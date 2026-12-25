@@ -30,8 +30,8 @@ def test_notebook_principal_ejecutado():
 
 def test_checksums_de_assets_del_release():
     lineas = [
-        l.strip() for l in CHECKSUMS.read_text(encoding="utf-8").splitlines()
-        if l.strip()
+        line.strip() for line in CHECKSUMS.read_text(encoding="utf-8").splitlines()
+        if line.strip()
     ]
     assert len(lineas) == 9
     nombres = set()

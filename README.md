@@ -94,7 +94,8 @@ Analisis_Financiero_Integral_SEC/
 ├── Relacion.dbdiagram            # Diagrama de relaciones
 ├── CHECKSUMS.sha256              # Huellas SHA-256 de los .zip del release
 ├── tests/test_repo.py            # Integridad: notebook, checksums y scripts (sin descargar datos)
-├── .github/workflows/ci.yml      # CI con pytest
+├── ruff.toml                     # Configuración de lint (Ruff)
+├── .github/workflows/ci.yml      # CI con Ruff y pytest
 ├── requirements.txt
 ├── LICENSE
 └── README.md
@@ -155,7 +156,8 @@ existe, se reutiliza y el cuaderno se recalcula en menos de un minuto.
 ### 4. Verificar integridad (sin descargar los datos)
 
 ```bash
-pip install pytest
+pip install pytest ruff
+ruff check scripts tests
 pytest -q
 ```
 
